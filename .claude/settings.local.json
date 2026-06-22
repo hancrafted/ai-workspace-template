@@ -1,0 +1,36 @@
+{
+  "permissions": {
+    "allow": [
+      "Skill(archgate:architect)",
+      "Skill(archgate:quality-manager)",
+      "Skill(archgate:adr-author)",
+      "Skill(archgate:cli-reference)",
+      "Bash(ls -d .agents/skills .claude/skills)",
+      "Bash(ln -sf \"../../vault/skills/write-prd\" \"/Users/han/ai-workspace/.claude/skills/write-prd\")",
+      "Bash(ln -sf \"../../vault/skills/write-prd\" \"/Users/han/ai-workspace/.agents/skills/write-prd\")",
+      "Bash(ls -la .claude/skills/write-prd)",
+      "Bash(ls -la .agents/skills/write-prd)",
+      "Bash(archgate check *)",
+      "Skill(archgate:reviewer)",
+      "Skill(archgate:lessons-learned)",
+      "Bash(python3 -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\('pass:',d['pass'],'| passed:',str\\(d['passed']\\)+'/'+str\\(d['total']\\),'| errors:',d['errors'],'| warnings:',d['warnings']\\)\")",
+      "Bash(npm run *)",
+      "Bash(python3 -c \"import sys,json,re; t=sys.stdin.read\\(\\); m=re.search\\(r'\\\\{.*\\\\}\\\\s*$', t, re.S\\); d=json.loads\\(m.group\\(0\\)\\); print\\('pass:',d['pass'],'| passed:',str\\(d['passed']\\)+'/'+str\\(d['total']\\),'| errors:',d['errors'],'| warnings:',d['warnings']\\); [print\\('  FAIL',v['file'],'-',v['message']\\) for r in d['results'] if r['status']=='fail' for v in r['violations']]\")",
+      "Bash(git ls-files *)",
+      "Bash(git add *)",
+      "Bash(git commit -q -m ' *)",
+      "Bash(set -e)",
+      "Bash(archgate --version)",
+      "Bash(echo \"===EXIT $?===\")",
+      "WebSearch",
+      "WebFetch(domain:cli.archgate.dev)",
+      "Bash(archgate adr *)",
+      "Bash(python3 -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\('pass:',d['pass'],'| passed',d['passed'],'/',d['total'],'| warnings',d['warnings'],'errors',d['errors']\\); [print\\('  ✗',r['adrId'],r['ruleId'],'->',v['message']\\) for r in d['results'] for v in r.get\\('violations',[]\\) ]\")",
+      "Bash(archgate review-context *)",
+      "Bash(python3 -c ' *)",
+      "Bash(python3 *)",
+      "Bash(archgate session-context *)"
+    ]
+  },
+  "agent": "archgate:developer"
+}
